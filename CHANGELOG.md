@@ -1,5 +1,10 @@
 # Historial de versiones
 
+## 1.1.2 — Optimización
+
+- Botón Completar solución en todas las etapas de U3: código, tablas, métodos, explicaciones, fichas y flechas. Requiere validación posterior y conserva la puntuación de solución consultada.
+- En preguntas abiertas, la confirmación de lectura permanece manual.
+
 ## 1.1.1 — Optimización
 
 - Referencia sticky compartida: código original y aprobado lado a lado en U3; comparación antes/después en teoría.

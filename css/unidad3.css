@@ -11,3 +11,5 @@
 .u3-code-ref .u3-aprobado .u3-label{color:#68e4b3}
 .u3-panel :is(input,textarea,button,select){scroll-margin-top: min(40vh,320px)}
 @media(max-width:650px){.u3-code-ref{position:sticky;gap:6px;padding:8px}.u3-code-ref .u3-label{font-size:9px;letter-spacing:.25px}.u3-code-ref .u3-ref-col pre{font-size:11px;padding:7px;max-height:20vh}.u3-code-ref .u3-ref-col .mini-explicacion{max-height:2.7em}}
+
+.u3-completar{display:block;margin-top:14px;border-color:#3a8b9b;color:#a2f4fa}.u3-completar:hover{background:#23516a}

@@ -1,4 +1,4 @@
-import {crearCaso, crearCostos, evaluarCodigo} from './unidad3-datos.js?v=1.1.1';
+import {crearCaso, crearCostos, evaluarCodigo} from './unidad3-datos.js?v=1.1.2';
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 export const CASOS=18;
 export function casoNuevo(id,original=false){
