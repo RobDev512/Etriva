@@ -1,5 +1,11 @@
 # Historial de versiones
 
+## 1.1.3 — Optimización
+
+- Validación por valores de salidas y reducción de operadores o declaraciones para fragmentos lineales de enteros, sin ejecutar código arbitrario.
+- Costos y diagrama optimizado calculados a partir del código aprobado.
+- Patrones adicionales en ejercicios con arreglos y ramas; ciclos y ensamblador conservan validación estructural.
+
 ## 1.1.2 — Optimización
 
 - Botón Completar solución en todas las etapas de U3: código, tablas, métodos, explicaciones, fichas y flechas. Requiere validación posterior y conserva la puntuación de solución consultada.

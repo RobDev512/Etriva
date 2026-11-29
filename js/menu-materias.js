@@ -1,6 +1,6 @@
-import { montarRoadmap } from './roadmap.js?v=1.1.2';
-import { SEMESTRES, COMPLEMENTARIOS } from './catalogo-isc.js?v=1.1.2';
-import { montarUnidad3 } from './unidad3.js?v=1.1.2';
+import { montarRoadmap } from './roadmap.js?v=1.1.3';
+import { SEMESTRES, COMPLEMENTARIOS } from './catalogo-isc.js?v=1.1.3';
+import { montarUnidad3 } from './unidad3.js?v=1.1.3';
 
 const CLAVE_ACTIVA = 'SCD-1016';
 const NORMALIZAR = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

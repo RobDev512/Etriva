@@ -1,4 +1,4 @@
-ETRIVA v1.1.2 — OPTIMIZACIÓN
+ETRIVA v1.1.3 — OPTIMIZACIÓN
 ==================================================================
 
 Esta es una versión de prueba basada en EntrenadorEstudio v0.9.1.
