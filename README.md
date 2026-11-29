@@ -30,7 +30,7 @@ HTML5, CSS3, JavaScript (módulos ES) y almacenamiento local. **Sin React, sin b
 
 ## Versión
 
-**v1.0.0-rc.6 (preparación)** — Flujo secuencial de las cuatro representaciones, referencia del Código P aprobado al resolver triplos y de los triplos aprobados al resolver cuádruplos; logotipo e iconos propios. Conserva el taller de árboles, postorden con comas y la comprobación de pila.
+**v1.0.0-rc.7 (preparación)** — Flujo secuencial de las cuatro representaciones, referencia del Código P aprobado al resolver triplos y de los triplos aprobados al resolver cuádruplos; logotipo e iconos propios. Conserva el taller de árboles, postorden con comas y la comprobación de pila.
 
 ## Ruta de práctica
 
@@ -61,3 +61,8 @@ La suma distingue **235 créditos de las asignaturas**, más **10 de residencia 
 El reloj digital/analógico refleja la hora local del dispositivo y guarda su presentación preferida en `localStorage`; no necesita internet ni acceso a la ubicación.
 
 **Fuentes:** [plan de estudios del Instituto Tecnológico de Tepic](https://www.tepic.tecnm.mx/ofertaeducativa/licenciatura/ingenieria-en-sistemas-computacionales), programas oficiales de cada materia accesibles desde el portal; para el temario de Administración de Redes se contrastó el [documento SCA-1002 del TecNM](https://tlahuac.tecnm.mx/PDFs/sistemascompetencias/8_SCA-1002.pdf). Las claves se conservaron según el archivo de competencias previas compartido por el usuario y pueden variar respecto de las publicadas en el portal actual.
+
+
+## Unidad 3 (RC7)
+
+Optimización de código: diez ejercicios de clase, variantes y dos ejemplos adicionales, comparación de costos, flujo de datos y 22 preguntas de teoría. El progreso de U3 es independiente del de U2. El código se valida contra patrones previstos; la justificación libre se autoevalúa con la referencia. Supuestos y límites se indican en cada ejercicio.

@@ -1,4 +1,5 @@
-import { SEMESTRES, COMPLEMENTARIOS } from './catalogo-isc.js';
+import { SEMESTRES, COMPLEMENTARIOS } from './catalogo-isc.js?v=u3-1';
+import { montarUnidad3 } from './unidad3.js?v=u3-1';
 
 const CLAVE_ACTIVA = 'SCD-1016';
 const NORMALIZAR = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -10,7 +11,7 @@ function crear(tag, clase, texto) {
   return el;
 }
 
-/** Catálogo informativo: solo LyAII U2 está habilitada para practicar. */
+/** Catálogo informativo: LyAII U2 y U3 están habilitadas para practicar. */
 export function montarMenuMaterias() {
   const nav = document.getElementById('catalogo-materias');
   const entrada = document.getElementById('buscar-materia');
@@ -20,6 +21,21 @@ export function montarMenuMaterias() {
   // En móviles abrimos el plan bajo demanda; en escritorio queda disponible.
   if (window.matchMedia('(max-width: 650px)').matches) contenedor.open = false;
   const abiertos = new Set([7]);
+  const unidad3 = montarUnidad3();
+  let unidadActual = 2;
+  function seleccionarUnidad(numero) {
+    unidadActual = numero;
+    unidad3.mostrar(numero === 3);
+    nav.querySelectorAll("[data-unidad-activa]").forEach(b => {
+      const actual = Number(b.dataset.unidadActiva) === numero;
+      b.classList.toggle("unidad-actual", actual);
+      if (actual) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    if (window.matchMedia("(max-width: 650px)").matches) contenedor.open = false;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  unidad3.alVolver(() => seleccionarUnidad(2));
+  document.querySelector(".marca")?.addEventListener("click", e => { if(unidadActual===3){e.preventDefault(); seleccionarUnidad(2);} });
   const materiasAbiertas = new Set([CLAVE_ACTIVA]);
   const subtotal = SEMESTRES.reduce((acum, semestre) => acum + semestre.creditos, 0);
   const otros = COMPLEMENTARIOS.reduce((acum, concepto) => acum + concepto.creditos, 0);
@@ -77,11 +93,9 @@ export function montarMenuMaterias() {
             boton.type = 'button';
             if (unidad.disponible) {
               boton.append(crear('span', 'menu-unidad-estado', 'Disponible'));
-              boton.setAttribute('aria-current','page');
-              boton.addEventListener('click', () => {
-                document.getElementById('tarjeta-ejercicio')?.scrollIntoView({behavior:'smooth',block:'start'});
-                if (window.matchMedia('(max-width: 650px)').matches) contenedor.open = false;
-              });
+              boton.dataset.unidadActiva = unidad.numero;
+              if (unidad.numero === unidadActual) { boton.setAttribute('aria-current','page'); boton.classList.add('unidad-actual'); }
+              boton.addEventListener('click', () => seleccionarUnidad(unidad.numero));
             } else {
               boton.disabled = true;
               boton.title = 'Esta unidad todavía no tiene ejercicios';

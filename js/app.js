@@ -1,4 +1,4 @@
-import { montarMenuMaterias } from './menu-materias.js';
+import { montarMenuMaterias } from './menu-materias.js?v=u3-1';
 import { crearEjercicio } from './generador.js';
 import { validarRespuesta, obtenerTraza } from './validadores.js';
 import { crearPaquete, REPRESENTACIONES } from './codigo-unificado.js';

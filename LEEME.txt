@@ -1,4 +1,4 @@
-ETRIVA v1.0.0-rc.6 — VISTA PREVIA DE IDENTIDAD Y CATÁLOGO ISC
+ETRIVA v1.0.0-rc.7 — VISTA PREVIA DE IDENTIDAD Y CATÁLOGO ISC
 ==================================================================
 
 Esta es una versión de prueba basada en EntrenadorEstudio v0.9.1.
@@ -17,3 +17,5 @@ Tu progreso anterior se conserva si abres la nueva versión desde el mismo orige
 No se publican automáticamente cambios en GitHub; revisa esta vista previa antes.
 
 RC3: Creditos por asignatura y semestre (260 total), temarios con numero de unidades, y reloj en tiempo real digital/analogico.
+
+RC7: Unidad 3 de LyAII, optimizacion de codigo, costos, flujo de datos y teoria.

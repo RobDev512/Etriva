@@ -4,7 +4,7 @@
    excepto SCA-1002, cuyo temario se contrastó con TecNM (4 unidades).
    Las claves se mantienen como aparecen en el documento de competencias previas
    proporcionado por el usuario; clavePortal indica variantes del portal actual.
-   La unidad 2 de SCD-1016 es la única que tiene ejercicios implementados.
+   Las unidades 2 y 3 de SCD-1016 tienen ejercicios implementados.
 */
 export const COMPLEMENTARIOS = Object.freeze([
   { nombre: 'Residencia profesional', creditos: 10 },
@@ -1110,7 +1110,7 @@ export const SEMESTRES = [
           },
           {
             "numero": 3,
-            "disponible": false
+            "disponible": true
           },
           {
             "numero": 4,
