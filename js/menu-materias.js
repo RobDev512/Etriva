@@ -1,5 +1,6 @@
-import { SEMESTRES, COMPLEMENTARIOS } from './catalogo-isc.js?v=u3-1';
-import { montarUnidad3 } from './unidad3.js?v=u3-1';
+import { montarRoadmap } from './roadmap.js?v=1.1.1';
+import { SEMESTRES, COMPLEMENTARIOS } from './catalogo-isc.js?v=1.1.1';
+import { montarUnidad3 } from './unidad3.js?v=1.1.1';
 
 const CLAVE_ACTIVA = 'SCD-1016';
 const NORMALIZAR = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -9,6 +10,13 @@ function crear(tag, clase, texto) {
   if (clase) el.className = clase;
   if (texto !== undefined) el.textContent = texto;
   return el;
+}
+
+function badgeConstruccion(clase='') {
+  const span = crear('span', `badge-construccion ${clase}`.trim());
+  span.setAttribute('aria-hidden', 'true');
+  span.innerHTML = `<svg viewBox="0 0 210 34" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="En construcción"><polygon points="0,0 210,0 196,34 0,34" fill="#ffcf33" stroke="#121212" stroke-width="2"/><g fill="#121212" opacity="0.98"><rect x="12" y="0" width="10" height="34"/><rect x="36" y="0" width="10" height="34"/><rect x="60" y="0" width="10" height="34"/><rect x="84" y="0" width="10" height="34"/><rect x="108" y="0" width="10" height="34"/><rect x="132" y="0" width="10" height="34"/><rect x="156" y="0" width="10" height="34"/><rect x="180" y="0" width="10" height="34"/></g><rect x="18" y="6" width="170" height="22" rx="4" fill="#ffcf33"/><text x="103" y="21" text-anchor="middle" font-size="14" font-family="Segoe UI, Arial, sans-serif" font-weight="900" letter-spacing="1.2" fill="#111">EN CONSTRUCCIÓN</text></svg>`;
+  return span;
 }
 
 /** Catálogo informativo: LyAII U2 y U3 están habilitadas para practicar. */
@@ -22,6 +30,7 @@ export function montarMenuMaterias() {
   if (window.matchMedia('(max-width: 650px)').matches) contenedor.open = false;
   const abiertos = new Set([7]);
   const unidad3 = montarUnidad3();
+  montarRoadmap();
   let unidadActual = 2;
   function seleccionarUnidad(numero) {
     unidadActual = numero;
@@ -86,7 +95,10 @@ export function montarMenuMaterias() {
         curso.append(resumen);
         const unidades = crear('div','menu-unidades');
         if (!materia.unidades.length) {
-          unidades.append(crear('p','menu-sin-unidades','Unidades por incorporar'));
+          const aviso = crear('div','menu-pendiente');
+          aviso.append(crear('p','menu-sin-unidades','Unidades por incorporar'));
+          aviso.append(badgeConstruccion('menu-unidad-badge'));
+          unidades.append(aviso);
         } else {
           materia.unidades.forEach(unidad => {
             const boton = crear('button', `menu-unidad ${unidad.disponible ? 'habilitada' : 'deshabilitada'}`, `Unidad ${unidad.numero}`);
@@ -100,6 +112,7 @@ export function montarMenuMaterias() {
               boton.disabled = true;
               boton.title = 'Esta unidad todavía no tiene ejercicios';
               boton.append(crear('span','menu-unidad-bloqueo','🔒'));
+              boton.append(badgeConstruccion('menu-unidad-badge'));
             }
             unidades.append(boton);
           });

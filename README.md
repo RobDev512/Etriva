@@ -14,7 +14,7 @@ Aplicación web gratuita de práctica para estudiantes de **Lenguajes y Autómat
 
 ## Cómo usarlo
 
-**Opción 1 — En línea:** abre [Etriva (antes EntrenadorEstudio) en GitHub Pages](https://robdev512.github.io/EntrenadorEstudio/). No necesitas instalar nada.
+**Opción 1 — En línea:** abre [Etriva (antes EntrenadorEstudio) en GitHub Pages](https://robdev512.github.io/Etriva/). No necesitas instalar nada.
 
 **Opción 2 — En Windows:** descarga el repositorio, extrae la carpeta y ejecuta `INICIAR.bat`. Requiere Python 3 instalado para iniciar un servidor HTTP local. Como alternativa, abre `index.html` con la extensión Live Server de VS Code.
 
@@ -30,7 +30,7 @@ HTML5, CSS3, JavaScript (módulos ES) y almacenamiento local. **Sin React, sin b
 
 ## Versión
 
-**v1.0.0-rc.7 (preparación)** — Flujo secuencial de las cuatro representaciones, referencia del Código P aprobado al resolver triplos y de los triplos aprobados al resolver cuádruplos; logotipo e iconos propios. Conserva el taller de árboles, postorden con comas y la comprobación de pila.
+**v1.0.0 (histórica)** — Flujo secuencial de las cuatro representaciones, referencia del Código P aprobado al resolver triplos y de los triplos aprobados al resolver cuádruplos; logotipo e iconos propios. Conserva el taller de árboles, postorden con comas y la comprobación de pila.
 
 ## Ruta de práctica
 
@@ -66,3 +66,8 @@ El reloj digital/analógico refleja la hora local del dispositivo y guarda su pr
 ## Unidad 3 (RC7)
 
 Optimización de código: diez ejercicios de clase, variantes y dos ejemplos adicionales, comparación de costos, flujo de datos y 22 preguntas de teoría. El progreso de U3 es independiente del de U2. El código se valida contra patrones previstos; la justificación libre se autoevalúa con la referencia. Supuestos y límites se indican en cada ejercicio.
+
+
+## Version 1.1.0 — Optimización
+
+Consulta [ROADMAP.md](ROADMAP.md) y [CHANGELOG.md](CHANGELOG.md). Abre el indicador de versión para explorar el roadmap interactivo. La U3 incluye etapas de código, costos, diagramas y teoría. La versión 1.0 agrupa el desarrollo anterior a U3.

@@ -1,0 +1,25 @@
+# Historial de versiones
+
+## 1.1.1 — Optimización
+
+- Referencia sticky compartida: código original y aprobado lado a lado en U3; comparación antes/después en teoría.
+- Desplazamiento independiente de fragmentos largos.
+
+## 1.1.0 — Optimización
+
+- Unidad 3: optimización guiada por etapas, 18 estructuras de práctica (10 ejercicios de clase y 8 adicionales), y variantes numéricas donde corresponden.
+- Comparación de costos y flujo de datos con fichas arrastrables y conexiones editables; teoría con cinco modalidades.
+- Pistas progresivas, XP y niveles de U3; borradores conservados al navegar entre modalidades mientras la página permanece abierta. El historial de U3 anterior se conserva; la nueva estadística cuenta validaciones por etapa.
+- Roadmap curricular de 51 materias y 248 versiones de unidad, con nodos seleccionables, selector de materia, desplazamiento y zoom; versión en ambos encabezados. Convención: mayor por materia, menor por unidad, parche por ajustes.
+- Unidad 2 y reloj sin cambios de lógica.
+
+## 1.0.0 — Fundamentos (agrupación histórica)
+
+- Creación de EntrenadorEstudio y evolución a Etriva, v0.x hasta RC6.
+- LyAII U2 con práctica NPI, Código P, triplos y cuádruplos.
+- Plan curricular ISC, créditos, unidades, reloj, identidad visual y publicación en GitHub Pages.
+
+La RC7 fue la primera incorporación de U3, posteriormente integrada en 1.1.0. Las versiones futuras son tentativas.
+
+
+- Ajuste adicional: las secciones y unidades aún no desarrolladas muestran un letrero SVG amarillo/negro de "EN CONSTRUCCIÓN".
