@@ -1,5 +1,11 @@
 # Historial de versiones
 
+## 1.1.4 — Optimización
+
+- Portada inicial con selección de semestre, materia y unidad mediante tarjetas. El catálogo lateral se oculta durante la selección y reaparece al entrar en una práctica.
+- Indicadores de disponibilidad, avisos de construcción y regreso al inicio desde la navegación.
+- Conserva los entrenadores y su progreso.
+
 ## 1.1.3 — Optimización
 
 - Validación por valores de salidas y reducción de operadores o declaraciones para fragmentos lineales de enteros, sin ejecutar código arbitrario.

@@ -1,4 +1,5 @@
-import { montarRoadmap } from './roadmap.js?v=1.1.3';
+import { montarRoadmap } from './roadmap.js?v=1.1.4';
+import { montarInicio } from './inicio.js?v=1.1.4';
 import { SEMESTRES, COMPLEMENTARIOS } from './catalogo-isc.js?v=1.1.3';
 import { montarUnidad3 } from './unidad3.js?v=1.1.3';
 
@@ -30,21 +31,47 @@ export function montarMenuMaterias() {
   if (window.matchMedia('(max-width: 650px)').matches) contenedor.open = false;
   const abiertos = new Set([7]);
   const unidad3 = montarUnidad3();
+  const u2 = document.querySelector('main#inicio');
+  const portada = montarInicio({semestres:SEMESTRES, badgeConstruccion, abrirUnidad(materia, unidad){
+    if (materia.clave === CLAVE_ACTIVA && unidad.disponible) seleccionarUnidad(unidad.numero);
+  }});
+  const hoja = document.createElement('link'); hoja.rel = 'stylesheet'; hoja.href = 'css/inicio.css?v=1.1.4-home2'; document.head.append(hoja);
   montarRoadmap();
-  let unidadActual = 2;
-  function seleccionarUnidad(numero) {
-    unidadActual = numero;
-    unidad3.mostrar(numero === 3);
-    nav.querySelectorAll("[data-unidad-activa]").forEach(b => {
-      const actual = Number(b.dataset.unidadActiva) === numero;
-      b.classList.toggle("unidad-actual", actual);
-      if (actual) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  const inicio = crear('button','boton secundario etriva-ir-inicio'); inicio.type='button';
+  inicio.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3Z"/></svg> Inicio';
+  document.querySelector('.sidebar .etriva-version-side')?.after(inicio);
+  let unidadActual = null;
+  function marcarSeleccion() {
+    nav.querySelectorAll('[data-unidad-activa]').forEach(b => {
+      const actual = Number(b.dataset.unidadActiva) === unidadActual;
+      b.classList.toggle('unidad-actual',actual);
+      if(actual)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     });
-    if (window.matchMedia("(max-width: 650px)").matches) contenedor.open = false;
-    window.scrollTo({top:0,behavior:"smooth"});
+    if(unidadActual===null)inicio.setAttribute('aria-current','page');else inicio.removeAttribute('aria-current');
   }
-  unidad3.alVolver(() => seleccionarUnidad(2));
-  document.querySelector(".marca")?.addEventListener("click", e => { if(unidadActual===3){e.preventDefault(); seleccionarUnidad(2);} });
+  function seleccionarUnidad(numero) {
+    if(numero!==2 && numero!==3)return;
+    unidadActual = numero;
+    portada.ocultar();
+    contenedor.hidden = false;
+    unidad3.mostrar(numero === 3);
+    marcarSeleccion();
+    if (window.matchMedia('(max-width: 650px)').matches) contenedor.open = false;
+    window.scrollTo({top:0,behavior:'instant'});
+    const titulo = document.querySelector(numero===3?'#unidad3 h1':'main#inicio h1');
+    if(titulo){titulo.tabIndex=-1;titulo.focus({preventScroll:true});}
+  }
+  function irInicio(foco=true){
+    unidadActual=null;unidad3.mostrar(false);u2.hidden=true;
+    contenedor.hidden = true;
+    contenedor.closest('.sidebar')?.scrollTo({top:0,behavior:'instant'});
+    portada.mostrar({foco});marcarSeleccion();
+    if(foco)window.scrollTo({top:0,behavior:'instant'});
+  }
+  unidad3.alVolver(()=>irInicio());
+  const volver = document.getElementById('u3-volver'); if(volver)volver.textContent='← Inicio';
+  inicio.addEventListener('click',()=>irInicio());
+  document.querySelector('.marca')?.addEventListener('click',e=>{e.preventDefault();irInicio();});
   const materiasAbiertas = new Set([CLAVE_ACTIVA]);
   const subtotal = SEMESTRES.reduce((acum, semestre) => acum + semestre.creditos, 0);
   const otros = COMPLEMENTARIOS.reduce((acum, concepto) => acum + concepto.creditos, 0);
@@ -127,4 +154,5 @@ export function montarMenuMaterias() {
   }
   entrada.addEventListener('input',renderizar);
   renderizar();
+  irInicio(false);
 }
