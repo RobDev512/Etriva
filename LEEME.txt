@@ -1,4 +1,4 @@
-ETRIVA v1.1.4 — OPTIMIZACIÓN
+ETRIVA v1.2.0 — CÓDIGO OBJETO
 ==================================================================
 
 Esta es una versión de prueba basada en EntrenadorEstudio v0.9.1.
@@ -21,3 +21,5 @@ RC3: Creditos por asignatura y semestre (260 total), temarios con numero de unid
 RC7: Unidad 3 de LyAII, optimizacion de codigo, costos, flujo de datos y teoria.
 
 1.1.0: Optimizacion. Unidad 3 por etapas y roadmap interactivo. Ver ROADMAP.md y CHANGELOG.md.
+
+1.2.0: Codigo objeto. Unidad 4, simulacros de 15 preguntas y practica por tema.

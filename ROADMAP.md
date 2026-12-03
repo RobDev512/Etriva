@@ -1,8 +1,8 @@
 # Roadmap de Etriva
 
-**Versión actual: 1.1.4 — Optimización**
+**Versión actual: 1.2.0 — Código objeto**
 
-Plan curricular ampliado: **51 materias y 248 unidades**. Las dos primeras versiones son históricas/actuales; las demás son propuestas sin fecha. El orden es provisional: completar Lenguajes y Autómatas II, continuar con Lenguajes y Autómatas I y después recorrer las demás asignaturas por semestre.
+Plan curricular ampliado: **51 materias y 248 unidades**. Las tres primeras versiones son históricas/actuales; las demás son propuestas sin fecha. El orden es provisional: completar Lenguajes y Autómatas II, continuar con Lenguajes y Autómatas I y después recorrer las demás asignaturas por semestre.
 
 ## Convención propia de versiones
 
@@ -17,8 +17,8 @@ Plan curricular ampliado: **51 materias y 248 unidades**. Las dos primeras versi
 | Versión | Nombre | Unidad | Estado |
 |---|---|---|---|
 | 1.0.0 | Fundamentos | LyAII U2 | Completada (v0.x y RC1–RC6) |
-| 1.1.0–1.1.4 | Optimización | LyAII U3 | Actual (incluye RC7 y correcciones) |
-| 1.2.0 | Código objeto | LyAII U4 | Propuesta |
+| 1.1.0–1.1.4 | Optimización | LyAII U3 | Completada (incluye RC7 y correcciones) |
+| 1.2.0 | Código objeto | LyAII U4 | Actual |
 | 1.3.0 | Unidad 1 | LyAII U1 | Propuesta |
 
 ## Plan por materia

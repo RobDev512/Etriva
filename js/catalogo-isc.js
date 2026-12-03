@@ -1114,7 +1114,7 @@ export const SEMESTRES = [
           },
           {
             "numero": 4,
-            "disponible": false
+            "disponible": true
           }
         ],
         "creditos": 5,

@@ -1,6 +1,7 @@
-import { montarRoadmap } from './roadmap.js?v=1.1.4';
-import { montarInicio } from './inicio.js?v=1.1.4';
-import { SEMESTRES, COMPLEMENTARIOS } from './catalogo-isc.js?v=1.1.3';
+import { montarRoadmap } from './roadmap.js?v=1.2.0';
+import { montarUnidad4 } from './unidad4.js?v=1.2.0-guiado';
+import { montarInicio } from './inicio.js?v=1.2.0';
+import { SEMESTRES, COMPLEMENTARIOS } from './catalogo-isc.js?v=1.2.0';
 import { montarUnidad3 } from './unidad3.js?v=1.1.3';
 
 const CLAVE_ACTIVA = 'SCD-1016';
@@ -20,7 +21,7 @@ function badgeConstruccion(clase='') {
   return span;
 }
 
-/** Catálogo informativo: LyAII U2 y U3 están habilitadas para practicar. */
+/** Catálogo informativo: LyAII U2, U3 y U4 están habilitadas para practicar. */
 export function montarMenuMaterias() {
   const nav = document.getElementById('catalogo-materias');
   const entrada = document.getElementById('buscar-materia');
@@ -31,6 +32,7 @@ export function montarMenuMaterias() {
   if (window.matchMedia('(max-width: 650px)').matches) contenedor.open = false;
   const abiertos = new Set([7]);
   const unidad3 = montarUnidad3();
+  const unidad4 = montarUnidad4();
   const u2 = document.querySelector('main#inicio');
   const portada = montarInicio({semestres:SEMESTRES, badgeConstruccion, abrirUnidad(materia, unidad){
     if (materia.clave === CLAVE_ACTIVA && unidad.disponible) seleccionarUnidad(unidad.numero);
@@ -50,25 +52,28 @@ export function montarMenuMaterias() {
     if(unidadActual===null)inicio.setAttribute('aria-current','page');else inicio.removeAttribute('aria-current');
   }
   function seleccionarUnidad(numero) {
-    if(numero!==2 && numero!==3)return;
+    if(![2,3,4].includes(numero))return;
     unidadActual = numero;
     portada.ocultar();
     contenedor.hidden = false;
     unidad3.mostrar(numero === 3);
+    unidad4.mostrar(numero === 4);
+    u2.hidden = numero !== 2;
     marcarSeleccion();
     if (window.matchMedia('(max-width: 650px)').matches) contenedor.open = false;
     window.scrollTo({top:0,behavior:'instant'});
-    const titulo = document.querySelector(numero===3?'#unidad3 h1':'main#inicio h1');
+    const titulo = document.querySelector(numero===4?'#unidad4 h1':numero===3?'#unidad3 h1':'main#inicio h1');
     if(titulo){titulo.tabIndex=-1;titulo.focus({preventScroll:true});}
   }
   function irInicio(foco=true){
-    unidadActual=null;unidad3.mostrar(false);u2.hidden=true;
+    unidadActual=null;unidad3.mostrar(false);unidad4.mostrar(false);u2.hidden=true;
     contenedor.hidden = true;
     contenedor.closest('.sidebar')?.scrollTo({top:0,behavior:'instant'});
     portada.mostrar({foco});marcarSeleccion();
     if(foco)window.scrollTo({top:0,behavior:'instant'});
   }
   unidad3.alVolver(()=>irInicio());
+  unidad4.alVolver(()=>irInicio());
   const volver = document.getElementById('u3-volver'); if(volver)volver.textContent='← Inicio';
   inicio.addEventListener('click',()=>irInicio());
   document.querySelector('.marca')?.addEventListener('click',e=>{e.preventDefault();irInicio();});

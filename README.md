@@ -71,3 +71,8 @@ Optimización de código: diez ejercicios de clase, variantes y dos ejemplos adi
 ## Version 1.1.0 — Optimización
 
 Consulta [ROADMAP.md](ROADMAP.md) y [CHANGELOG.md](CHANGELOG.md). Abre el indicador de versión para explorar el roadmap interactivo. La U3 incluye etapas de código, costos, diagramas y teoría. La versión 1.0 agrupa el desarrollo anterior a U3.
+
+
+## Versión 1.2.0 — Código objeto
+
+Unidad 4: 122 reactivos, simulacros aleatorios de 15 preguntas, práctica por tema y recursos de repaso. Simulacro guiado con pistas y comprobación opcionales, o estricto sin ayudas; soluciones completas al finalizar. Consulta ROADMAP.md y CHANGELOG.md.

@@ -50,7 +50,7 @@ export function montarInicio({semestres, abrirUnidad, badgeConstruccion}) {
       for(const m of semestre.materias){const n=disponibles(m);grid.append(tarjeta({numero:m.clave,titulo:m.nombre,detalle:`${m.creditos} créditos · ${m.unidades.length} unidades`,estado:n?`${n} unidades disponibles`:'Sin prácticas disponibles',pendiente:!n,accion:()=>{materia=m;render(true);}}));}
     }else{
       pregunta.textContent='¿Qué unidad quieres practicar?';contexto.textContent=`Semestre ${semestre.semestre} / ${materia.nombre}`;
-      for(const u of materia.unidades){const nombres={2:'Generación de código intermedio',3:'Optimización de código'};const nombre=materia.clave==='SCD-1016'?nombres[u.numero]:null;grid.append(tarjeta({numero:`U${u.numero}`,titulo:`Unidad ${u.numero}`,detalle:nombre||materia.nombre,estado:u.disponible?'Empezar a practicar':'Próximamente',pendiente:!u.disponible,bloqueada:!u.disponible,accion:()=>abrirUnidad(materia,u)}));}
+      for(const u of materia.unidades){const nombres={2:'Generación de código intermedio',3:'Optimización de código',4:'Generación de código objeto'};const nombre=materia.clave==='SCD-1016'?nombres[u.numero]:null;grid.append(tarjeta({numero:`U${u.numero}`,titulo:`Unidad ${u.numero}`,detalle:nombre||materia.nombre,estado:u.disponible?'Empezar a practicar':'Próximamente',pendiente:!u.disponible,bloqueada:!u.disponible,accion:()=>abrirUnidad(materia,u)}));}
       if(!materia.unidades.length){const p=document.createElement('p');p.textContent='Unidades por incorporar.';grid.append(p,badgeConstruccion('portada-aviso'));}
     }
     if(foco){pregunta.focus({preventScroll:true});root.scrollIntoView({block:'start',behavior:'auto'});}

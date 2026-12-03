@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 1.2.0 — Código objeto
+
+- Habilita U4 con 122 reactivos, práctica por tema, guía y tres recursos de estudio sin datos personales.
+- Simulacros aleatorios de 15 reactivos (9 opción múltiple, 4 V/F, 2 interpretación), uno por pantalla, revisión final y registro local.
+- Simulacro guiado con pistas individuales y comprobación opcional, además del modo estricto; estadísticas separadas.
+- Actualiza portada, menú y roadmap; preserva U2 y U3.
+
 ## 1.1.4 — Optimización
 
 - Portada inicial con selección de semestre, materia y unidad mediante tarjetas. El catálogo lateral se oculta durante la selección y reaparece al entrar en una práctica.
